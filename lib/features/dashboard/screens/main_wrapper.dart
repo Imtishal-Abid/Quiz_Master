@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../../../core/constants/app_colors.dart';
 import 'dashboard_screen.dart';
 import '../../user/screens/leaderboard_screen.dart';
@@ -9,9 +10,11 @@ import '../../auth/services/auth_service.dart';
 import '../../auth/screens/login_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../../../main.dart';
+import '../../quiz/screens/quiz_history_screen.dart';
+import '../../quiz/providers/quiz_provider.dart';
 
 class MainWrapper extends StatefulWidget {
-  const MainWrapper({Key? key}) : super(key: key);
+  const MainWrapper({super.key});
 
   @override
   State<MainWrapper> createState() => _MainWrapperState();
@@ -33,13 +36,9 @@ class _MainWrapperState extends State<MainWrapper> {
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       // Premium Global AppBar
       appBar: AppBar(
-        iconTheme: const IconThemeData(color: Colors.white),
-        backgroundColor: AppColors.primary,
-        elevation: 0,
-        centerTitle: true,
         title: const Text(
           'QUIZ MASTER',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, letterSpacing: 1.5, fontSize: 20),
+          style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 2),
         ),
         actions: [
           ValueListenableBuilder<ThemeMode>(
@@ -47,7 +46,7 @@ class _MainWrapperState extends State<MainWrapper> {
             builder: (context, themeMode, child) {
               final isDark = themeMode == ThemeMode.dark;
               return IconButton(
-                icon: Icon(isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded, color: AppColors.accent),
+                icon: Icon(isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded),
                 onPressed: () {
                   themeNotifier.value = isDark ? ThemeMode.light : ThemeMode.dark;
                 },
@@ -68,38 +67,36 @@ class _MainWrapperState extends State<MainWrapper> {
         decoration: BoxDecoration(
           boxShadow: [
             BoxShadow(
-              color: AppColors.primary.withValues(alpha: 0.1),
-              blurRadius: 20,
-              offset: const Offset(0, -5),
+              color: Colors.black.withValues(alpha: 0.05),
+              blurRadius: 10,
+              offset: const Offset(0, -2),
             ),
           ],
         ),
-        child: ClipRRect(
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-          child: BottomNavigationBar(
-            currentIndex: _currentIndex,
-            onTap: (index) {
-              setState(() => _currentIndex = index);
-            },
-            type: BottomNavigationBarType.fixed,
-            backgroundColor: Theme.of(context).cardColor,
-            selectedItemColor: AppColors.primary,
-            unselectedItemColor: AppColors.textGrey.withValues(alpha: 0.5),
-            selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
-            unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 12),
-            items: const [
-              BottomNavigationBarItem(icon: Icon(Icons.home_rounded), label: 'Home'),
-              BottomNavigationBarItem(icon: Icon(Icons.leaderboard_rounded), label: 'Ranks'),
-              BottomNavigationBarItem(icon: Icon(Icons.analytics_rounded), label: 'Progress'),
-              BottomNavigationBarItem(icon: Icon(Icons.person_rounded), label: 'Profile'),
-            ],
-          ),
+        child: BottomNavigationBar(
+          currentIndex: _currentIndex,
+          onTap: (index) {
+            setState(() => _currentIndex = index);
+          },
+          type: BottomNavigationBarType.fixed,
+          backgroundColor: Theme.of(context).cardColor,
+          selectedItemColor: AppColors.primaryBlue,
+          unselectedItemColor: AppColors.textGrey,
+          selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+          unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.w500, fontSize: 12),
+          items: const [
+            BottomNavigationBarItem(icon: Icon(Icons.dashboard_rounded), label: 'Home'),
+            BottomNavigationBarItem(icon: Icon(Icons.leaderboard_rounded), label: 'Ranks'),
+            BottomNavigationBarItem(icon: Icon(Icons.analytics_rounded), label: 'Progress'),
+            BottomNavigationBarItem(icon: Icon(Icons.person_rounded), label: 'Profile'),
+          ],
         ),
       ),
     );
   }
 
   Widget _buildDrawer(BuildContext context) {
+    final quizProvider = Provider.of<QuizProvider>(context);
     return Drawer(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       child: Column(
@@ -107,26 +104,28 @@ class _MainWrapperState extends State<MainWrapper> {
           // Drawer Header Space
           Container(
             width: double.infinity,
-            padding: const EdgeInsets.only(top: 60, bottom: 24, left: 24),
+            padding: const EdgeInsets.only(top: 60, bottom: 24, left: 24, right: 24),
             decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                colors: [AppColors.primary, AppColors.primaryLight],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
+              color: AppColors.primaryBlue,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CircleAvatar(
+                const CircleAvatar(
                   radius: 36,
-                  backgroundColor: AppColors.backgroundLight,
-                  child: const Icon(Icons.person, color: AppColors.primary, size: 40),
+                  backgroundColor: Colors.white,
+                  child: Icon(Icons.person_rounded, color: AppColors.primaryBlue, size: 40),
                 ),
                 const SizedBox(height: 16),
-                Text(FirebaseAuth.instance.currentUser?.displayName ?? 'Student', style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
+                Text(
+                  FirebaseAuth.instance.currentUser?.displayName ?? 'Student',
+                  style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
+                ),
                 const SizedBox(height: 4),
-                const Text('Level 12 Scholar', style: TextStyle(color: AppColors.accent, fontSize: 14, fontWeight: FontWeight.w700)),
+                Text(
+                  'Level ${quizProvider.currentLevel} Scholar • ${quizProvider.userRank}',
+                  style: const TextStyle(color: AppColors.primarySoftBlue, fontSize: 13, fontWeight: FontWeight.bold),
+                ),
               ],
             ),
           ),
@@ -135,7 +134,14 @@ class _MainWrapperState extends State<MainWrapper> {
             child: ListView(
               padding: const EdgeInsets.symmetric(vertical: 10),
               children: [
-                _drawerItem(icon: Icons.history_rounded, title: 'Quiz History', onTap: () {}),
+                _drawerItem(
+                  icon: Icons.history_rounded,
+                  title: 'Quiz History',
+                  onTap: () {
+                    Navigator.pop(context); // Close drawer
+                    Navigator.push(context, MaterialPageRoute(builder: (_) => const QuizHistoryScreen()));
+                  },
+                ),
                 _drawerItem(icon: Icons.create_rounded, title: 'Teacher Settings', onTap: () {}),
                 _drawerItem(icon: Icons.share_rounded, title: 'Share Results', onTap: () {}),
                 _drawerItem(icon: Icons.shield_rounded, title: 'Badges & Rewards', onTap: () {}),

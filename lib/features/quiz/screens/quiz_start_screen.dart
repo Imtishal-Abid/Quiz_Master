@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/constants/app_colors.dart';
+import 'active_quiz_screen.dart';
 
 class QuizStartScreen extends StatelessWidget {
   final String subjectTitle;
@@ -127,7 +128,15 @@ class QuizStartScreen extends StatelessWidget {
                         // Giant Start Button
                         ElevatedButton(
                           onPressed: () {
-                            // Next step: Route to the actual active Quiz Engine Screen
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => ActiveQuizScreen(
+                                  subjectTitle: subjectTitle,
+                                  subjectColor: subjectColor,
+                                ),
+                              ),
+                            );
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColors.primary,

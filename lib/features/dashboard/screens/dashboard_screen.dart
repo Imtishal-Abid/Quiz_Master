@@ -35,7 +35,14 @@ class DashboardScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(_getGreeting(), style: TextStyle(color: AppColors.textGrey.withValues(alpha: 0.8), fontSize: 14, fontWeight: FontWeight.bold)),
-                  Text(_getName(), style: const TextStyle(color: AppColors.primary, fontSize: 24, fontWeight: FontWeight.w900)),
+                  Text(
+                      _getName(),
+                      style: TextStyle(
+                          color: Theme.of(context).brightness == Brightness.dark ? Colors.white : AppColors.primary,
+                          fontSize: 24,
+                          fontWeight: FontWeight.w900
+                      )
+                  ),
                 ],
               ),
               CircleAvatar(

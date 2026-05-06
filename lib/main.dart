@@ -3,6 +3,9 @@ import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 import 'core/constants/app_colors.dart';
 import 'features/splash/screens/splash_screen.dart';
+import 'package:provider/provider.dart';
+import 'features/quiz/providers/quiz_provider.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 // GLOBAL THEME CONTROLLER
 final ValueNotifier<ThemeMode> themeNotifier = ValueNotifier(ThemeMode.light);
@@ -10,11 +13,20 @@ final ValueNotifier<ThemeMode> themeNotifier = ValueNotifier(ThemeMode.light);
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  await dotenv.load(fileName: ".env");
+
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-  runApp(const QuizMasterApp());
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => QuizProvider()),
+      ],
+      child: const QuizMasterApp(),
+    ),
+  );
 }
 
 class QuizMasterApp extends StatelessWidget {
