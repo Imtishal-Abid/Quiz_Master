@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/app_strings.dart';
 import '../providers/quiz_provider.dart';
 import 'quiz_result_screen.dart';
 
@@ -44,7 +45,7 @@ class _ActiveQuizScreenState extends State<ActiveQuizScreen> {
           }
 
           if (quizProvider.questions.isEmpty) {
-            return const Center(child: Text("No questions available for this subject."));
+            return const Center(child: Text(AppStrings.noQuestions));
           }
 
           final question = quizProvider.currentQuestion;
@@ -66,7 +67,7 @@ class _ActiveQuizScreenState extends State<ActiveQuizScreen> {
 
                 // Question Tracker
                 Text(
-                  'Question ${quizProvider.currentIndex + 1}/${quizProvider.questions.length}',
+                  '${AppStrings.questionTracker} ${quizProvider.currentIndex + 1}/${quizProvider.questions.length}',
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
@@ -178,8 +179,8 @@ class _ActiveQuizScreenState extends State<ActiveQuizScreen> {
                   ),
                   child: Text(
                     !quizProvider.isAnswered
-                        ? 'Submit Answer'
-                        : (quizProvider.isLastQuestion ? 'Finish Quiz' : 'Next Question'),
+                        ? AppStrings.submitAnswer
+                        : (quizProvider.isLastQuestion ? AppStrings.finishQuiz : AppStrings.nextQuestion),
                     style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white),
                   ),
                 ),

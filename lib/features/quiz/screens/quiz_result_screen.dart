@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../dashboard/screens/main_wrapper.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/app_strings.dart';
 import '../models/question_model.dart';
 import 'review_answers_screen.dart';
 
@@ -33,16 +34,16 @@ class QuizResultScreen extends StatelessWidget {
     Color statusColor;
 
     if (percentage >= 0.8) {
-      feedbackTitle = 'Excellent Performance!';
-      feedbackSubtitle = 'You have demonstrated a strong mastery of this topic.';
+      feedbackTitle = AppStrings.excellentPerformance;
+      feedbackSubtitle = AppStrings.excellentFeedback;
       statusColor = AppColors.correctGreen;
     } else if (percentage >= 0.6) {
-      feedbackTitle = 'Good Result';
-      feedbackSubtitle = 'Well done! A few areas still need some review.';
+      feedbackTitle = AppStrings.goodResult;
+      feedbackSubtitle = AppStrings.goodFeedback;
       statusColor = AppColors.accent;
     } else {
-      feedbackTitle = 'Needs Review';
-      feedbackSubtitle = 'Keep practicing! Review the material and try again.';
+      feedbackTitle = AppStrings.needsReview;
+      feedbackSubtitle = AppStrings.needsReviewFeedback;
       statusColor = AppColors.wrongRed;
     }
 
@@ -51,7 +52,7 @@ class QuizResultScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        title: const Text('Assessment Report'),
+        title: const Text(AppStrings.assessmentReport),
         elevation: 0,
       ),
       body: SafeArea(
@@ -88,7 +89,7 @@ class QuizResultScreen extends StatelessWidget {
                             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                           ),
                           const Text(
-                            'Final Assessment',
+                            AppStrings.finalAssessment,
                             style: TextStyle(color: AppColors.textGrey, fontSize: 12),
                           ),
                         ],
@@ -125,8 +126,8 @@ class QuizResultScreen extends StatelessWidget {
                             fontSize: 48,
                           ),
                         ),
-                        Text(
-                          'SCORE',
+                        const Text(
+                          AppStrings.scoreLabel,
                           style: TextStyle(
                             color: AppColors.textGrey,
                             fontWeight: FontWeight.bold,
@@ -170,11 +171,11 @@ class QuizResultScreen extends StatelessWidget {
                 ),
                 child: Column(
                   children: [
-                    _buildStatItem(context, 'Questions', total.toString(), Icons.format_list_numbered, primaryColor),
+                    _buildStatItem(context, AppStrings.questions, total.toString(), Icons.format_list_numbered, primaryColor),
                     const Divider(height: 32),
-                    _buildStatItem(context, 'Correct', score.toString(), Icons.check_circle_outline, AppColors.correctGreen),
+                    _buildStatItem(context, AppStrings.correct, score.toString(), Icons.check_circle_outline, AppColors.correctGreen),
                     const Divider(height: 32),
-                    _buildStatItem(context, 'Incorrect', incorrect.toString(), Icons.highlight_off, AppColors.wrongRed),
+                    _buildStatItem(context, AppStrings.incorrect, incorrect.toString(), Icons.highlight_off, AppColors.wrongRed),
                   ],
                 ),
               ),
@@ -203,7 +204,7 @@ class QuizResultScreen extends StatelessWidget {
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                   elevation: 0,
                 ),
-                child: const Text('Review Answers', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                child: const Text(AppStrings.reviewAnswers, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
               ),
               const SizedBox(height: 16),
               OutlinedButton(
@@ -220,7 +221,7 @@ class QuizResultScreen extends StatelessWidget {
                   side: BorderSide(color: primaryColor, width: 2),
                   foregroundColor: primaryColor,
                 ),
-                child: const Text('Return Home', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                child: const Text(AppStrings.returnHome, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
               ),
               const SizedBox(height: 32),
             ],

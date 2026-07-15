@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/app_strings.dart';
 import '../../quiz/providers/quiz_provider.dart';
 
 class LeaderboardScreen extends StatelessWidget {
@@ -15,7 +16,7 @@ class LeaderboardScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        title: const Text('Leaderboard'),
+        title: const Text(AppStrings.leaderboard),
         elevation: 0,
       ),
       body: Column(
@@ -34,9 +35,9 @@ class LeaderboardScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                _buildTopUser(context, 'Saad', '1,850 XP', 2, 80),
-                _buildTopUser(context, 'Areeba', '${quizProvider.totalXP} XP', 1, 100),
-                _buildTopUser(context, 'Zain', '1,420 XP', 3, 80),
+                _buildTopUser(context, 'Saad', '1,850 ${AppStrings.xpSuffix}', 2, 80),
+                _buildTopUser(context, 'Areeba', '${quizProvider.totalXP} ${AppStrings.xpSuffix}', 1, 100),
+                _buildTopUser(context, 'Zain', '1,420 ${AppStrings.xpSuffix}', 3, 80),
               ],
             ),
           ),
@@ -50,12 +51,12 @@ class LeaderboardScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 const Text(
-                  'Global Ranking',
+                  AppStrings.globalRanking,
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
                 ),
                 TextButton(
                   onPressed: () {},
-                  child: const Text('View All'),
+                  child: const Text(AppStrings.viewAll),
                 ),
               ],
             ),
@@ -66,11 +67,11 @@ class LeaderboardScreen extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.symmetric(horizontal: 24),
               children: [
-                _buildLeaderboardItem(context, 4, 'Sarah Khan', '1,200 XP', 'Platinum'),
-                _buildLeaderboardItem(context, 5, 'Umar Ahmed', '980 XP', 'Gold'),
-                _buildLeaderboardItem(context, 6, 'Hira Malik', '850 XP', 'Gold'),
-                _buildLeaderboardItem(context, 7, 'Bilal Raza', '720 XP', 'Silver'),
-                _buildLeaderboardItem(context, 8, 'Dua Ali', '600 XP', 'Silver'),
+                _buildLeaderboardItem(context, 4, 'Sarah Khan', '1,200 ${AppStrings.xpSuffix}', AppStrings.platinum),
+                _buildLeaderboardItem(context, 5, 'Umar Ahmed', '980 ${AppStrings.xpSuffix}', AppStrings.gold),
+                _buildLeaderboardItem(context, 6, 'Hira Malik', '850 ${AppStrings.xpSuffix}', AppStrings.gold),
+                _buildLeaderboardItem(context, 7, 'Bilal Raza', '720 ${AppStrings.xpSuffix}', AppStrings.silver),
+                _buildLeaderboardItem(context, 8, 'Dua Ali', '600 ${AppStrings.xpSuffix}', AppStrings.silver),
               ],
             ),
           ),
@@ -98,13 +99,13 @@ class LeaderboardScreen extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Your Current Rank', style: TextStyle(color: Colors.white70, fontSize: 12)),
+                  Text(AppStrings.yourCurrentRank, style: TextStyle(color: Colors.white70, fontSize: 12)),
                   Text('Areeba', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
                 ],
               ),
             ),
             Text(
-              '${quizProvider.totalXP} XP',
+              '${quizProvider.totalXP} ${AppStrings.xpSuffix}',
               style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 18),
             ),
           ],

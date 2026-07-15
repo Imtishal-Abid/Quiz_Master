@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/app_strings.dart';
 import '../models/question_model.dart';
 
 class ReviewAnswersScreen extends StatelessWidget {
@@ -21,7 +22,7 @@ class ReviewAnswersScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        title: const Text('Review Answers'),
+        title: const Text(AppStrings.reviewAnswers),
         elevation: 0,
       ),
       body: ListView.builder(
@@ -75,7 +76,7 @@ class ReviewAnswersScreen extends StatelessWidget {
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        'Question ${index + 1}',
+                        '${AppStrings.questionTracker} ${index + 1}',
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,

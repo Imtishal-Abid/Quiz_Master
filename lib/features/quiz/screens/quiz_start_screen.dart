@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/app_strings.dart';
 import 'active_quiz_screen.dart';
 
 class QuizStartScreen extends StatelessWidget {
@@ -60,7 +61,7 @@ class QuizStartScreen extends StatelessWidget {
                         ),
                         Expanded(
                           child: Text(
-                            'Quiz Details',
+                            AppStrings.quizDetails,
                             textAlign: TextAlign.center,
                             style: TextStyle(color: Theme.of(context).brightness == Brightness.dark ? Colors.white : AppColors.primary, fontSize: 20, fontWeight: FontWeight.bold),
                           ),
@@ -112,16 +113,16 @@ class QuizStartScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Brief Instructions',
+                          AppStrings.briefInstructions,
                           style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Theme.of(context).primaryColor),
                         ),
                         const SizedBox(height: 24),
 
                         // Rule Items
-                        _buildRuleItem(context, icon: Icons.timer_outlined, title: '15 Minutes', subtitle: 'To complete the quiz'),
-                        _buildRuleItem(context, icon: Icons.format_list_numbered_rounded, title: '10 Questions', subtitle: 'Multiple choice format'),
-                        _buildRuleItem(context, icon: Icons.star_rounded, title: '100 XP', subtitle: 'Scored out of 10 points'),
-                        _buildRuleItem(context, icon: Icons.warning_amber_rounded, title: 'No cheating', subtitle: 'Timer keeps running in background'),
+                        _buildRuleItem(context, icon: Icons.timer_outlined, title: AppStrings.fifteenMinutes, subtitle: AppStrings.completeQuizDesc),
+                        _buildRuleItem(context, icon: Icons.format_list_numbered_rounded, title: AppStrings.tenQuestions, subtitle: AppStrings.mcqFormat),
+                        _buildRuleItem(context, icon: Icons.star_rounded, title: AppStrings.hundredXP, subtitle: AppStrings.scorePointsDesc),
+                        _buildRuleItem(context, icon: Icons.warning_amber_rounded, title: AppStrings.noCheating, subtitle: AppStrings.timerRunningDesc),
 
                         const SizedBox(height: 32),
 
@@ -148,7 +149,7 @@ class QuizStartScreen extends StatelessWidget {
                             ),
                           ),
                           child: const Text(
-                            'START QUIZ NOW',
+                            AppStrings.startQuizNow,
                             style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: Colors.white, letterSpacing: 2),
                           ),
                         ),

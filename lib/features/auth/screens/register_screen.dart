@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/app_strings.dart';
 import '../services/auth_service.dart';
 import '../../../core/widgets/custom_loading_overlay.dart';
 
@@ -27,17 +28,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
     final confirm = _confirmController.text;
 
     if (name.isEmpty || email.isEmpty || password.isEmpty || confirm.isEmpty) {
-      _showMsg('Please fill in all fields.', isError: true);
+      _showMsg(AppStrings.pleaseFillFields, isError: true);
       return;
     }
 
     if (password != confirm) {
-      _showMsg('Passwords do not match.', isError: true);
+      _showMsg(AppStrings.passwordsDoNotMatch, isError: true);
       return;
     }
 
     if (password.length < 6) {
-      _showMsg('Password must be at least 6 characters.', isError: true);
+      _showMsg(AppStrings.passwordTooShort, isError: true);
       return;
     }
 
@@ -53,7 +54,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     setState(() => _isLoading = false);
 
     if (errorMsg == null) {
-      _showMsg('Registration complete! Please check your email for verification.', isError: false);
+      _showMsg(AppStrings.registrationComplete, isError: false);
       Navigator.pop(context);
     } else {
       _showMsg(errorMsg, isError: true);
@@ -141,7 +142,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
                       const SizedBox(width: 20),
                       const Text(
-                        'Create Account',
+                        AppStrings.createAccount,
                         style: TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.bold,
@@ -154,7 +155,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ),
 
               if (_isLoading)
-                const Positioned.fill(child: CustomLoadingOverlay(message: 'Creating Account...')),
+                const Positioned.fill(child: CustomLoadingOverlay(message: AppStrings.creatingAccount)),
 
               Positioned(
                 top: size.height * 0.16,
@@ -178,7 +179,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        'Join The Portal',
+                        AppStrings.joinThePortal,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 24,
@@ -188,7 +189,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
                       const SizedBox(height: 8),
                       const Text(
-                        'Create an account to start your journey.',
+                        AppStrings.registerSubtitle,
                         textAlign: TextAlign.center,
                         style: TextStyle(fontSize: 14, color: AppColors.textGrey, fontWeight: FontWeight.w500),
                       ),
@@ -196,14 +197,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                       _buildTextField(
                         controller: _nameController,
-                        label: 'Full Name',
+                        label: AppStrings.fullNameLabel,
                         icon: Icons.person_outline,
                       ),
                       const SizedBox(height: 20),
 
                       _buildTextField(
                         controller: _emailController,
-                        label: 'Email Address',
+                        label: AppStrings.emailLabel,
                         icon: Icons.email_outlined,
                         keyboardType: TextInputType.emailAddress,
                       ),
@@ -211,7 +212,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                       _buildTextField(
                         controller: _passwordController,
-                        label: 'Create Password',
+                        label: AppStrings.createPasswordLabel,
                         icon: Icons.lock_outline,
                         isPassword: true,
                         obscureText: _obscurePassword,
@@ -225,7 +226,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                       _buildTextField(
                         controller: _confirmController,
-                        label: 'Confirm Password',
+                        label: AppStrings.confirmPasswordLabel,
                         icon: Icons.lock_outline,
                         isPassword: true,
                         obscureText: _obscureConfirm,
@@ -250,7 +251,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           ),
                         ),
                         child: const Text(
-                          'SIGN UP',
+                          AppStrings.signUpButton,
                           style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, letterSpacing: 1.5),
                         ),
                       ),

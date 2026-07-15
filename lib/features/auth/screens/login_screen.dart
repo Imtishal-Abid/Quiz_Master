@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/app_strings.dart';
 import '../services/auth_service.dart';
 import 'register_screen.dart';
 import '../../dashboard/screens/main_wrapper.dart';
@@ -24,7 +25,7 @@ class _LoginScreenState extends State<LoginScreen> {
     final password = _passwordController.text;
 
     if (email.isEmpty || password.isEmpty) {
-      _showError('Please fill in all fields.');
+      _showError(AppStrings.pleaseFillFields);
       return;
     }
 
@@ -106,7 +107,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       const SizedBox(height: 10),
                       const Text(
-                        'QUIZ MASTER',
+                        AppStrings.appName,
                         style: TextStyle(
                           fontSize: 26,
                           fontWeight: FontWeight.w900,
@@ -142,7 +143,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        'Welcome Back',
+                        AppStrings.welcomeBack,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 26,
@@ -152,7 +153,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       const SizedBox(height: 8),
                       const Text(
-                        'Sign in to your account',
+                        AppStrings.signInSubtitle,
                         textAlign: TextAlign.center,
                         style: TextStyle(fontSize: 14, color: AppColors.textGrey, fontWeight: FontWeight.w500),
                       ),
@@ -160,7 +161,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                       _buildTextField(
                         controller: _emailController,
-                        label: 'Email Address',
+                        label: AppStrings.emailLabel,
                         icon: Icons.email_outlined,
                         keyboardType: TextInputType.emailAddress,
                       ),
@@ -168,7 +169,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                       _buildTextField(
                         controller: _passwordController,
-                        label: 'Password',
+                        label: AppStrings.passwordLabel,
                         icon: Icons.lock_outline,
                         isPassword: true,
                         obscureText: _obscurePassword,
@@ -188,7 +189,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             foregroundColor: AppColors.accent,
                             padding: EdgeInsets.zero,
                           ),
-                          child: const Text('Forgot Password?', style: TextStyle(fontWeight: FontWeight.w700)),
+                          child: const Text(AppStrings.forgotPassword, style: TextStyle(fontWeight: FontWeight.w700)),
                         ),
                       ),
                       const SizedBox(height: 20),
@@ -207,7 +208,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ),
                         child: const Text(
-                          'SIGN IN',
+                          AppStrings.signIn,
                           style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, letterSpacing: 1.5),
                         ),
                       ),
@@ -217,7 +218,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
 
               if (_isLoading)
-                const Positioned.fill(child: CustomLoadingOverlay(message: 'Authenticating...')),
+                const Positioned.fill(child: CustomLoadingOverlay(message: AppStrings.authenticating)),
 
               Positioned(
                 bottom: 30,
@@ -226,7 +227,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text("Don't have an account?", style: TextStyle(color: AppColors.textGrey, fontSize: 15, fontWeight: FontWeight.w600)),
+                    const Text(AppStrings.noAccount, style: TextStyle(color: AppColors.textGrey, fontSize: 15, fontWeight: FontWeight.w600)),
                     const SizedBox(width: 4),
                     GestureDetector(
                       onTap: () {
@@ -242,7 +243,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         );
                       },
                       child: const Text(
-                        'Sign Up',
+                        AppStrings.signUp,
                         style: TextStyle(fontWeight: FontWeight.w800, color: AppColors.primary, fontSize: 16),
                       ),
                     ),
